@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+Pro:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 93%;
+    --foreground: 25 20% 18%;
+
+    --card: 30 30% 87%;
+    --card-foreground: 25 20% 18%;
+
+    --popover: 30 33% 93%;
+    --popover-foreground: 25 20% 18%;
+
+    --primary: 25 18% 22%;
+    --primary-foreground: 30 33% 93%;
+
+    --secondary: 30 28% 85%;
+    --secondary-foreground: 25 20% 18%;
+
+    --muted: 30 20% 88%;
+    --muted-foreground: 25 10% 45%;
+
+    --accent: 115 18% 70%;
+    --accent-foreground: 25 20% 18%;
+
+    --destructive: 0 50% 65%;
+    --destructive-foreground: 30 33% 95%;
+
+    --border: 30 18% 80%;
+    --input: 30 18% 80%;
+    --ring: 205 18% 67%;
+
+    --radius: 0.75rem;
+
+    /* FIXED — text black in light mode */
+    --insights-text: 0 0% 10%;
+    --insights-text-muted: 0 0% 25%;
+
+    /* Kanban-specific tokens */
+    --container: 30 30% 85%;
+    --task-card: 28 25% 74%;
+    --accent-sage: 115 18% 70%;
+    --accent-blue: 205 18% 67%;
+    --accent-amber: 37 42% 66%;
+    --accent-teal: 178 20% 53%;
+    --highlight: 205 18% 67%;
+
+    --priority-low: 115 35% 45%;
+    --priority-medium: 37 60% 50%;
+    --priority-high: 0 55% 50%;
+
+    --dotted-grid: rgba(0, 0, 0, 0.04);
+    --radial-center: rgba(255, 255, 255, 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 20 25% 13%;
+    --foreground: 30 20% 85%;
+
+    --card: 20 22% 18%;
+    --card-foreground: 30 20% 85%;
+
+    --popover: 20 25% 13%;
+    --popover-foreground: 30 20% 85%;
+
+    --primary: 30 20% 85%;
+    --primary-foreground: 20 25% 13%;
+
+    --secondary: 20 20% 20%;
+    --secondary-foreground: 30 20% 85%;
+
+    --muted: 20 18% 22%;
+    --muted-foreground: 30 12% 55%;
+
+    --accent: 178 20% 53%;
+    --accent-foreground: 30 20% 85%;
+
+    --destructive: 0 40% 40%;
+    --destructive-foreground: 30 20% 85%;
+
+    --border: 20 15% 25%;
+    --input: 20 15% 25%;
+    --ring: 37 42% 66%;
+
+    --container: 20 20% 19%;
+    --task-card: 22 22% 23%;
+    --accent-sage: 115 15% 50%;
+    --accent-blue: 205 15% 50%;
+    --accent-amber: 37 42% 66%;
+    --accent-teal: 178 20% 53%;
+    --highlight: 37 42% 66%;
+
+    --priority-low: 178 20% 50%;
+    --priority-medium: 37 42% 60%;
+    --priority-high: 0 40% 55%;
+
+    /* keep dark mode same */
+    --insights-text: 0 0% 95%;
+    --insights-text-muted: 35 20% 80%;
+
+    --dotted-grid: rgba(255, 255, 255, 0.03);
+    --radial-center: rgba(255, 255, 255, 0.04);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-serif {
+    font-family: 'Source Serif Pro', serif;
+  }
+}
+
+@layer utilities {
+  .bg-dotted-grid {
+    background-image:
+      radial-gradient(circle at 50% 40%, var(--radial-center) 0%, transparent 70%),
+      radial-gradient(circle, var(--dotted-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 4px;
+  }
+}
